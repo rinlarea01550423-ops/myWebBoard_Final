@@ -17,8 +17,8 @@ router.route('/reg')
     let dbConn=require('../db/dbConnect');
     // 사용자 존재 여부 조회
     try{
-        let sql=`select * from user where userid='${userid}'`;
-        let [rows]=await dbConn.query(sql); //배열로 들어옴
+        let sql=`select * from user where userid=?`;
+        let [rows]=await dbConn.query(sql, [userid]); //배열로 들어옴
         if(rows.length>0){
             console.error('중복 아이디');
             return res.render('register_res', {error: true, msg: '이미 사용중인 아이디입니다.'});
@@ -29,8 +29,8 @@ router.route('/reg')
     }
     // 사용자 추가
     try{
-        let sql=`insert into user values('${userid}', password('${passwd}'), '${name}', '${email}', now())`;
-        let [results]=await dbConn.query(sql);
+        let sql=`insert into user values('?, password(?), ?, ?, now())`;
+        let [results]=await dbConn.query(sql, [userid, passwd, name, email]);
         console.log('사용자 등록 성공:', results);
         return res.render('register_res', {error: false, name: name});
     } catch(err){
@@ -53,8 +53,8 @@ router.route('/login')
     let dbConn=require('../db/dbConnect');
     // 사용자 존재 여부 조회
     try{
-        let sql=`select * from user where userid='${userid}' and passwd=password('${passwd}')`; //암호문을 평문으로 바꾸진 못하기 때문에 패스워드를 암호문으로 비교해줌.
-        let [rows]=await dbConn.query(sql); //배열로 들어옴
+        let sql=`select * from user where userid=? and passwd=password(?)`; //암호문을 평문으로 바꾸진 못하기 때문에 패스워드를 암호문으로 비교해줌.
+        let [rows]=await dbConn.query(sql, [userid, passwd]); //배열로 들어옴
         if(rows.length==0){
             console.error('로그인 실패');
             return res.render('login_res', {error: true, msg: '아이디 또는 비밀번호가 일치하지 않습니다.'});
