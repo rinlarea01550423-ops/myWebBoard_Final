@@ -211,7 +211,7 @@ router.route('/del/:idx')
             return res.status(403).send('작성자만 삭제할 수 있습니다.');
         }
         // 글 삭제
-        sql=`delete from board where idx=${idx} and userid=${req.session.userid}`;
+        sql=`delete from board where idx=${idx} and userid='${req.session.userid}'`;
         let [results]=await dbConn.query(sql);
         return res.redirect('/board/list');
     }catch(err){
