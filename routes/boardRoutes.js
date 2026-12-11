@@ -39,7 +39,10 @@ router.route('/write')
 // 리스트 페이지
 router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
 .get(async (req, res)=>{
-    let page=req.params.page || 0; //page가 없으면 0
+    let page=Number(req.params.page || 0); //page가 없으면 0
+    if(!Number.isInteger(page) || page<0){
+        page=0;
+    }
     // db 연결
     let dbConn=require('../db/dbConnect');
     // 전체 글의 수 확인
