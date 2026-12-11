@@ -82,7 +82,17 @@ router.route('/info')
     if(!userid || !name){
         return res.redirect('/users/login');
     }
-    return res.status(200).send(`사용자 정보: ${userid} / ${name}`);
+    return res.render('info', {userid: userid, name: name});
+});
+
+router.route('/logout')
+.get((req, res)=>{
+    req.session.destroy((err)=>{
+        if(err){
+            return res.status(500).send('로그아웃 오류');
+        }
+        return res.redirect('/users/login');
+    });
 });
 
 module.exports=router;

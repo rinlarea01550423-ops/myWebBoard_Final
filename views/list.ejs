@@ -37,11 +37,11 @@
         let prev=Number(page)-1;
         let next=Number(page)+1;
     %>
-    <table>
+    <table class="pagepn">
         <tr>
             <td width="33%">
                 <% if (prev >= 0){ %>
-                <a href="/board/list/<%=prev%>">[이전]</a>
+                <a href="/board/list/<%=prev%>" class="page-btn">[이전]</a>
                 <% } %>
             </td>
             <td>
@@ -49,12 +49,13 @@
             </td>
             <td width="33%">
                 <% if (next < totalPage){ %>
-                <a href="/board/list/<%=next%>">[다음]</a>
+                <a href="/board/list/<%=next%>" class="page-btn">[다음]</a>
                 <% } %>
             </td>
         </tr>
     </table>
-    <a href="/board/write">글쓰기</a>
+    <a href="/board/write" class="btn">글쓰기</a>
     <button type="button" onclick="location.href='/users/info'">회원정보 조회</button>
+    <button type="button" onclick="location.href='/users/logout'">로그아웃</button>
 </body>
 </html>
