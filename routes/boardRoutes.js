@@ -150,7 +150,7 @@ router.route('/edit/:idx')
 
     try{
         // 글 수정 쿼리
-        let sql=`update board set title='${title}', content='${content}' where idx=${idx}`;
+        let sql=`update board set title='${title}', content='${content}' where idx=${idx} and userid='${userid}'`;
         let [results]=await dbConn.query(sql);
         if(results.affectedRows==0){
             return res.status(403).send('작성자만 수정할 수 있습니다.');
