@@ -61,10 +61,13 @@ router.route('/login')
         }
         // 로그인 성공
         let name=rows[0].name; //배열 슬라이싱.속성명
+
         // 세션에 사용자 정보 저장
         req.session.userid=userid;
         req.session.name=name;
-        return res.render('login_res', {error: false, name: name});
+
+        // 게시판 목록 페이지로 이동
+        return res.redirect('/board/list');
     } catch(err){
         console.error('select 쿼리 실행 오류 발생:', err);
         return res.status(400).send('쿼리 실행 오류');
@@ -77,7 +80,7 @@ router.route('/info')
     const userid=req.session.userid;
     const name=req.session.name;
     if(!userid || !name){
-        return res.status(401).send('로그인이 필요합니다.');
+        return res.redirect('/users/login');
     }
     return res.status(200).send(`사용자 정보: ${userid} / ${name}`);
 });

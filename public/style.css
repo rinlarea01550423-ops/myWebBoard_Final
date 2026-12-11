@@ -1,0 +1,31 @@
+body{
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+table{
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+th, td{
+    border: 1px solid gray;
+    padding: 10px;
+}
+
+th{
+    background-color: #eeeeee;
+}
+
+a{
+    color: blue;
+    text-decoration: none;
+}
+
+a:hover{
+    text-decoration: underline;
+}
+
+input, textarea{
+    padding: 5px;
+}

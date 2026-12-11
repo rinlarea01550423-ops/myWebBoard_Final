@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글쓰기</title>
@@ -10,21 +11,18 @@
     <form name="write" action="" method="post">
         <table>
             <tr>
-                <td>작성자:</td>
-                <td><input type="text" name="userid" placeholder="아이디 입력" required></td>
-            </tr>
-            <tr>
                 <td>제목:</td>
                 <td><input type="text" name="title" placeholder="제목 입력" required></td>
             </tr>
             <tr>
                 <td>내용:</td>
-                <td><textarea name="content" rows="10" colse="30" required></textarea></td>
+                <td><textarea name="content" rows="10" cols="30" required></textarea></td>
             </tr>
             <tr>
                 <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="글등록"></td>
             </tr>
         </table>
     </form>
+    <a href="/board/list">글목록</a>
 </body>
 </html>

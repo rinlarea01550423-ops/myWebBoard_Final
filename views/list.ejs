@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
@@ -15,14 +16,18 @@
             <th>작성일</th>
             <th>조회</th>
         </tr>
+        <% if(rows.length==0){ %>
+            <tr>
+                <td coospan="5">게시글이 존재하지 않습니다.</td>
+            </tr>
+        <%}%>
         <% for(let i=0; i<rows.length; i++){
             let row=rows[i];
         %>
-        }
         <tr>
             <td><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
+            <td><a href="/board/view/<%= row.idx %>?page=<%=page%>"><%= row.title %></a></td>
             <td><%= row.reg_date %></td>
             <td><%= row.hit %></td>
         </tr>
@@ -40,7 +45,7 @@
                 <% } %>
             </td>
             <td>
-
+                <%= Number(page)+1 %> / <%= totalPage %>
             </td>
             <td width="33%">
                 <% if (next < totalPage){ %>
@@ -49,5 +54,7 @@
             </td>
         </tr>
     </table>
+    <a href="/board/write">글쓰기</a>
+    <button type="button" onclick="location.href='/users/info'">회원정보 조회</button>
 </body>
 </html>

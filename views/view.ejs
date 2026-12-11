@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글보기</title>
@@ -31,7 +32,8 @@
             </tr>
         </table>
         <table>
-            <tr>
+            <% if(row.userid==userid){%>
+                <tr>
                 <td>
                     <a href="/board/edit/<%=row.idx%>">[수정]</a>
                 </td>
@@ -39,9 +41,10 @@
                     <a href="/board/del/<%=row.idx%>">[삭제]</a>
                 </td>
             </tr>
+            <%}%>
             <tr>
-                <td colspane="2">
-                    <a href="/board/list">글목록</a>
+                <td colspan="2">
+                    <a href="/board/list/<%=page%>">글목록</a>
                 </td>
             </tr>
         </table>
