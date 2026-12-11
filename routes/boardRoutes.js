@@ -40,6 +40,7 @@ router.route('/write')
 router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
 .get(async (req, res)=>{
     let page=Number(req.params.page || 0); //page가 없으면 0
+    let keyword=req.query.keyword || '';
     if(!Number.isInteger(page) || page<0){
         page=0;
     }
@@ -51,11 +52,11 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
     let totalPage=0; //전체 페이지 수
     let offset=0; // 페이지의 첫 글의 위치
     try{
-        let sql='select count(*) as cnt from board'; // 전체 레코드 수 조회
-        let [results]=await dbConn.query(sql);
+        let sql='select count(*) as cnt from board where title like ?'; // 전체 레코드 수 조회
+        let [results]=await dbConn.query(sql, [`%${keyword}%`]);
         totalCount=results[0].cnt;
         if(totalCount==0){
-            return res.render('empty');
+            return res.render('empty', {name: req.session.name, keyword: keyword});
         }
         totalPage=Math.ceil(totalCount/pageCount);
         if(page<0) page=0;
@@ -68,9 +69,9 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
     // 해당 페이지의 글 목록 조회
     try{
         //let sql=`select * from board order by idx desc limit ${offset}, ${pageCount}`;
-        let sql=`select idx, userid, title, reg_date, hit from board order by idx desc limit ${offset}, ${pageCount}`;
-        let [rows]=await dbConn.query(sql);
-        return res.render('list', {rows:rows, page: page, totalPage: totalPage});
+        let sql=`select idx, userid, title, reg_date, hit from board where title like ? order by idx desc limit ${offset}, ${pageCount}`;
+        let [rows]=await dbConn.query(sql, [`%${keyword}%`]);
+        return res.render('list', {rows:rows, page: page, totalPage: totalPage, name: req.session.name, totalCount: totalCount, keyword: keyword});
     }catch(err){
         console.error(`${page} 페이지 글목록 조회 오류:`, err);
         return res.status(400).send('게시판 목록 조회 오류');
@@ -85,6 +86,7 @@ router.route('/view/:idx')
 
     // 기존 목록 페이지 번호 가져오기
     let page=Number(req.query.page || 0);
+    let keyword=req.query.keyword || '';
 
     if (!Number.isInteger(page) || page<0){
         page=0
@@ -110,7 +112,7 @@ router.route('/view/:idx')
         }
         // 개행 처리
         rows[0].content=nl2br(rows[0].content);
-        return res.render('view', {row: rows[0], page: page, userid: req.session.userid});
+        return res.render('view', {row: rows[0], page: page, userid: req.session.userid, keyword: keyword});
     }catch(err){
         console.error(`${idx} 번호글 조회 오류:`, err);
         res.status(400).send('글 조회 오류');

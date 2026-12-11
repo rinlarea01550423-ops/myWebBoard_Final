@@ -8,6 +8,19 @@
 </head>
 <body>
     <h1>게시판</h1>
+    <p><%= name %>님, 환영합니다!</p>
+    <% if (keyword){%>
+        <p>검색 결과: <%= totalCount %>개</p>
+    <%}else{%>
+        <p>전체 게시글: <%= totalCount %>개</p>
+    <% } %>
+    <form action="/board/list" method="get">
+        <input type="text" name="keyword" placeholder="제목 검색" value="<%= keyword %>">
+        <input type="submit" class="btn" value="검색">
+        <% if (keyword){%>
+            <a href="/board/list" class="btn">전체보기</a>
+        <%}%>
+    </form>
     <table>
         <tr>
             <th>번호</th>
@@ -27,7 +40,7 @@
         <tr>
             <td><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>?page=<%=page%>"><%= row.title %></a></td>
+            <td><a href="/board/view/<%= row.idx %>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>"><%= row.title %></a></td>
             <td><%= row.reg_date %></td>
             <td><%= row.hit %></td>
         </tr>
@@ -41,7 +54,7 @@
         <tr>
             <td width="33%">
                 <% if (prev >= 0){ %>
-                <a href="/board/list/<%=prev%>" class="page-btn">[이전]</a>
+                <a href="/board/list/<%=prev%>?keyword=<%=encodeURIComponent(keyword)%>" class="page-btn">[이전]</a>
                 <% } %>
             </td>
             <td>
@@ -49,7 +62,7 @@
             </td>
             <td width="33%">
                 <% if (next < totalPage){ %>
-                <a href="/board/list/<%=next%>" class="page-btn">[다음]</a>
+                <a href="/board/list/<%=next%>?keyword=<%=encodeURIComponent(keyword)%>" class="page-btn">[다음]</a>
                 <% } %>
             </td>
         </tr>

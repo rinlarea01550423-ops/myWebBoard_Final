@@ -8,7 +8,15 @@
 </head>
 <body>
     <h1>게시판</h1>
-    <p>게시글이 존재하지 않습니다.</p>
+    <p><%= name %>님, 환영합니다!</p>
+    <p>전체 게시글: 0개</p>
+    <% if(keyword){%>
+        <p>검색 결과가 존재하지 않습니다.</p>
+        <a href="/board/list" class="btn">전체보기</a>
+    <%}else{%>
+        <p>게시글이 존재하지 않습니다.</p>
+    <%}%>
+    
     <button type="button" onclick="location.href='/board/write'" class="btn">글쓰기</button>
     <button type="button" onclick="location.href='/users/info'">회원정보 조회</button>
     <button type="button" onclick="location.href='/users/logout'">로그아웃</button>
