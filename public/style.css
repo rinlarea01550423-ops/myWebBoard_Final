@@ -51,7 +51,7 @@ input, textarea, select{
     color: #345675;
 }
 
-button, .btn, .btn-secondary, .page-btn{
+button, .btn, .page-btn{
     background-color: #B9DDF7;
     color: #345675;
     font-size: 14px;
@@ -60,8 +60,8 @@ button, .btn, .btn-secondary, .page-btn{
     padding: 10px 15px;
 }
 
-button:hover, .btn:hover, .btn-secondary:hover, .page-btn:hover{
-    background-color: #9ACBED;
+button:hover, .btn:hover, .page-btn:hover{
+    background-color: #82abca;
     text-decoration: none;
 }
 
@@ -70,16 +70,6 @@ button:hover, .btn:hover, .btn-secondary:hover, .page-btn:hover{
     margin: 20px auto;
     background-color: #F0F8FF;
     border: none;
-}
-
-.toolbar{
-    text-align: right;
-    margin: 20px 0;
-}
-
-.actions{
-    text-align: center;
-    margin: 20px 0;
 }
 
 p{

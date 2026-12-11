@@ -26,8 +26,8 @@ router.route('/write')
     let dbConn=require('../db/dbConnect');
     // 글 등록
     try{
-        let sql=`insert into board values(NULL, '${userid}', '${title}', '${content}', 0, now(), '')`;
-        let [results]=await dbConn.query(sql);
+        let sql=`insert into board values(NULL, ?, ?, ?, 0, now(), '')`;
+        let [results]=await dbConn.query(sql, [userid, title, content]);
         console.log('글쓰기 성공:', results);
         return res.redirect('/board/list');
     } catch(err){
@@ -69,8 +69,8 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
     // 해당 페이지의 글 목록 조회
     try{
         //let sql=`select * from board order by idx desc limit ${offset}, ${pageCount}`;
-        let sql=`select idx, userid, title, reg_date, hit from board where title like ? order by idx desc limit ${offset}, ${pageCount}`;
-        let [rows]=await dbConn.query(sql, [`%${keyword}%`]);
+        let sql=`select idx, userid, title, reg_date, hit from board where title like ? order by idx desc limit ?, ?`;
+        let [rows]=await dbConn.query(sql, [`%${keyword}%`, offset, pageCount]);
         return res.render('list', {rows:rows, page: page, totalPage: totalPage, name: req.session.name, totalCount: totalCount, keyword: keyword});
     }catch(err){
         console.error(`${page} 페이지 글목록 조회 오류:`, err);
@@ -102,12 +102,12 @@ router.route('/view/:idx')
 
     try{
         // 해당 글 불러오기
-        let sql=`select * from board where idx=${idx}`;
-        let [rows]=await dbConn.query(sql);
+        let sql=`select * from board where idx=?`;
+        let [rows]=await dbConn.query(sql, [idx]);
         if (rows.length==0) return res.status(400).send('글이 존재하지 않습니다.');
         if(rows[0].userid!=req.session.userid){
-            let sql=`update board set hit=hit+1 where idx=${idx}`;
-            await dbConn.query(sql);
+            let sql=`update board set hit=hit+1 where idx=?`;
+            await dbConn.query(sql, [idx]);
             rows[0].hit=Number(rows[0].hit)+1;
         }
         // 개행 처리
@@ -129,8 +129,8 @@ router.route('/edit/:idx')
 
     try{
         // 해당 글 불러오기
-        let sql=`select * from board where idx=${idx}`;
-        let [rows]=await dbConn.query(sql);
+        let sql=`select * from board where idx=?`;
+        let [rows]=await dbConn.query(sql, [idx]);
         if (rows.length==0) return res.status(400).send('글이 존재하지 않습니다.');
         // 글 작성자 확인
         if(rows[0].userid!=req.session.userid){
@@ -155,16 +155,16 @@ router.route('/edit/:idx')
 
     try{
         // 글 불러오기
-        let sql=`select * from board where idx=${idx}`;
-        let [rows]=await dbConn.query(sql);
+        let sql=`select * from board where idx=?`;
+        let [rows]=await dbConn.query(sql, [idx]);
         if (rows.length==0) return res.status(400).send('글이 존재하지 않습니다.');
         // 글 작성자 확인
         if(rows[0].userid!=userid){
             return res.status(403).send('작성자만 수정할 수 있습니다.');
         } 
         // 글 수정 쿼리
-        sql=`update board set title='${title}', content='${content}' where idx=${idx} and userid='${userid}'`;
-        let [results]=await dbConn.query(sql);
+        sql=`update board set title=?, content=? where idx=? and userid=?`;
+        let [results]=await dbConn.query(sql, [title, content, idx, userid]);
         return res.redirect('/board/list');
     } catch(err){
         console.error('update 쿼리 오류:', err);
@@ -182,8 +182,8 @@ router.route('/del/:idx')
 
     try{
         // 해당 글 불러오기
-        let sql=`select * from board where idx=${idx}`;
-        let [rows]=await dbConn.query(sql);
+        let sql=`select * from board where idx=?`;
+        let [rows]=await dbConn.query(sql, [idx]);
 
         if(rows.length==0){
             return res.status(400).send('글이 존재하지 않습니다.');
@@ -204,8 +204,8 @@ router.route('/del/:idx')
     // db 연결
     let dbConn=require('../db/dbConnect');
     try{
-        let sql=`select * from board where idx=${idx}`;
-        let [rows]=await dbConn.query(sql);
+        let sql=`select * from board where idx=?`;
+        let [rows]=await dbConn.query(sql, [idx]);
 
         // 게시글 존재 여부 확인
         if (rows.length==0){
@@ -216,8 +216,8 @@ router.route('/del/:idx')
             return res.status(403).send('작성자만 삭제할 수 있습니다.');
         }
         // 글 삭제
-        sql=`delete from board where idx=${idx} and userid='${req.session.userid}'`;
-        let [results]=await dbConn.query(sql);
+        sql=`delete from board where idx=? and userid=?`;
+        let [results]=await dbConn.query(sql, [idx, req.session.userid]);
         return res.redirect('/board/list');
     }catch(err){
         console.error('delete 쿼리 오류:', err);
