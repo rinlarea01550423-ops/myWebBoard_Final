@@ -35,10 +35,10 @@
             <% if(row.userid==userid){%>
                 <tr>
                 <td>
-                    <a href="/board/edit/<%=row.idx%>" class="btn">[수정]</a>
+                    <a href="/board/edit/<%=row.idx%>"?page=<%=page%>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%> class="btn">[수정]</a>
                 </td>
                 <td>
-                    <a href="/board/del/<%=row.idx%>" class="btn">[삭제]</a>
+                    <a href="/board/del/<%=row.idx%>"?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>" class="btn">[삭제]</a>
                 </td>
             </tr>
             <%}%>

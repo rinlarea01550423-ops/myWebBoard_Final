@@ -165,7 +165,13 @@ router.route('/edit/:idx')
         // 글 수정 쿼리
         sql=`update board set title=?, content=? where idx=? and userid=?`;
         let [results]=await dbConn.query(sql, [title, content, idx, userid]);
-        return res.redirect('/board/list');
+        let page = Number(req.query.page || 0);
+        let keyword = req.query.keyword || '';
+
+        if (!Number.isInteger(page) || page < 0) {
+            page = 0;
+        }
+        return res.redirect(`/board/list/${page}?keyword=${encodeURIComponent(keyword)}`);
     } catch(err){
         console.error('update 쿼리 오류:', err);
         return res.render('edit_res', {error: true});
@@ -218,7 +224,13 @@ router.route('/del/:idx')
         // 글 삭제
         sql=`delete from board where idx=? and userid=?`;
         let [results]=await dbConn.query(sql, [idx, req.session.userid]);
-        return res.redirect('/board/list');
+        let page = Number(req.query.page || 0);
+        let keyword = req.query.keyword || '';
+
+        if (!Number.isInteger(page) || page < 0) {
+            page = 0;
+        }
+        return res.redirect(`/board/list/${page}?keyword=${encodeURIComponent(keyword)}`);
     }catch(err){
         console.error('delete 쿼리 오류:', err);
         return res.render('del_res', {error: true});
