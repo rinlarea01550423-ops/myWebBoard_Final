@@ -108,8 +108,10 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
         sql+=` order by ${orderBy} limit ?, ?`;
         params.push(offset, pageCount);
         let [rows]=await dbConn.query(sql, params);
+        let views=`select idx, title, hit from board order by hit desc limit 3`;
+        let [popular]=await dbConn.query(views);
         return res.render('list', {rows:rows, page:page, totalPage:totalPage, name:req.session.name,
-                totalCount:totalCount, keyword:keyword, searchType:searchType, sort:sort, mode:mode});
+                totalCount:totalCount, keyword:keyword, searchType:searchType, sort:sort, mode:mode, popular:popular});
     }catch(err){
         console.error(`${page} 페이지 글목록 조회 오류:`, err);
         return res.status(400).send('게시판 목록 조회 오류');
