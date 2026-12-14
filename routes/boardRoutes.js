@@ -80,8 +80,7 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
         let [results]=await dbConn.query(sql, [`%${keyword}%`]);
         totalCount=results[0].cnt;
         if(totalCount==0){
-            return res.render('list', {row:[], page:0, totalPage:0, name:req.session.name,
-                totalCount:0, keyword:keyword, searchType:searchType, sort:sort});
+            return res.render('empty', {name: req.session.name, keyword: keyword});
         }
         totalPage=Math.ceil(totalCount/pageCount);
         if(page<0) page=0;
