@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300">
+
+    <!-- 하늘 배경 -->
+    <rect width="1200" height="300" fill="#DCEEFF"/>
+
+    <!-- 왼쪽 구름 -->
+    <g fill="white" opacity="0.8">
+        <ellipse cx="80" cy="220" rx="100" ry="40"/>
+        <circle cx="40" cy="190" r="45"/>
+        <circle cx="110" cy="180" r="60"/>
+        <circle cx="170" cy="220" r="35"/>
+    </g>
+
+    <!-- 오른쪽 구름 -->
+    <g fill="white" opacity="0.8">
+        <ellipse cx="1100" cy="270" rx="150" ry="50"/>
+        <circle cx="1030" cy="240" r="50"/>
+        <circle cx="1120" cy="220" r="75"/>
+        <circle cx="1190" cy="260" r="50"/>
+    </g>
+
+    <!-- 종이비행기 -->
+    <polygon points="980,45 1110,15 1045,110"
+             fill="white"/>
+
+    <polygon points="980,45 1045,65 1110,15"
+             fill="#B8DFFF"/>
+
+    <polygon points="1045,65 1035,100 1060,88"
+             fill="#8ECBF5"/>
+
+    <!-- 비행기 이동 경로 -->
+    <path d="M850 140 Q950 170 1035 100"
+          fill="none"
+          stroke="white"
+          stroke-width="3"
+          stroke-dasharray="8 10"/>
+
+    <!-- 작은 별 -->
+    <g fill="white">
+        <path d="M210 40 L215 52 L227 57 L215 62 L210 74 L205 62 L193 57 L205 52 Z"/>
+        <path d="M900 35 L904 45 L914 49 L904 53 L900 63 L896 53 L886 49 L896 45 Z"/>
+        <circle cx="280" cy="110" r="4"/>
+        <circle cx="850" cy="220" r="5"/>
+    </g>
+
+</svg>

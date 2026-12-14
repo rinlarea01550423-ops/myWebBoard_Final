@@ -62,9 +62,10 @@ a {
 /* 상단 배너 */
 .sora-banner {
     background-color: #DCEEFF;
-    background-image: linear-gradient(
-        120deg, #EAF6FF, #B8DFFF
-    );
+    background-image: url('/images/banner.svg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     border-radius: 18px;
     padding: 60px 25px;
     margin-bottom: 25px;

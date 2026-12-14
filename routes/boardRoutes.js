@@ -41,6 +41,30 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
 .get(async (req, res)=>{
     let page=Number(req.params.page || 0); //page가 없으면 0
     let keyword=req.query.keyword || '';
+    let searchType=req.query.serachType || 'title';
+    let sort=req.query.sort || 'latest';
+    // 검색 조건
+    let searchColumn='title';
+    if(searchType=='content'){
+        serachType='content';
+    }
+    else if(serachType=='userid'){
+        searchType='userid';
+    }
+    else{
+        searchType='title';
+    }
+    // 정렬 조건
+    let orderBy='idx desc';
+    if(sort=='oldest'){
+        orderBy='idx desc';
+    }
+    else if(sort=='hit'){
+        orderBy='hit desc, idx desc';
+    }
+    else{
+        sort='latest';
+    }
     if(!Number.isInteger(page) || page<0){
         page=0;
     }
@@ -52,11 +76,12 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
     let totalPage=0; //전체 페이지 수
     let offset=0; // 페이지의 첫 글의 위치
     try{
-        let sql='select count(*) as cnt from board where title like ?'; // 전체 레코드 수 조회
+        let sql='select count(*) as cnt from board where ${searchColumn} like ?'; // 전체 레코드 수 조회
         let [results]=await dbConn.query(sql, [`%${keyword}%`]);
         totalCount=results[0].cnt;
         if(totalCount==0){
-            return res.render('empty', {name: req.session.name, keyword: keyword});
+            return res.render('list', {row:[], page:0, totalPage:0, name:req.session.name,
+                totalCount:0, keyword:keyword, searchType:searchType, sort:sort});
         }
         totalPage=Math.ceil(totalCount/pageCount);
         if(page<0) page=0;
@@ -69,9 +94,10 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
     // 해당 페이지의 글 목록 조회
     try{
         //let sql=`select * from board order by idx desc limit ${offset}, ${pageCount}`;
-        let sql=`select idx, userid, title, reg_date, hit from board where title like ? order by idx desc limit ?, ?`;
+        let sql=`select idx, userid, title, reg_date, hit from board where ${searchColumn} like ? order by idx desc limit ?, ?`;
         let [rows]=await dbConn.query(sql, [`%${keyword}%`, offset, pageCount]);
-        return res.render('list', {rows:rows, page: page, totalPage: totalPage, name: req.session.name, totalCount: totalCount, keyword: keyword});
+        return res.render('list', {row:rows, page:page, totalPage:totalPage, name:req.session.name,
+                totalCount:totalCount, keyword:keyword, searchType:searchType, sort:sort});
     }catch(err){
         console.error(`${page} 페이지 글목록 조회 오류:`, err);
         return res.status(400).send('게시판 목록 조회 오류');
