@@ -37,11 +37,25 @@
                 <p>전체 게시글: <%= totalCount %>개</p>
             <% } %>
             <form action="/board/list" method="get" class="sora-search">
-                <input type="text" name="keyword" placeholder="제목 검색" value="<%= keyword %>">
+                <select name="searchType">
+                    <option value="title" <% if(searchType=='title'){ %>selected<% } %>>제목</option>
+                    <option value="content" <% if(searchType=='content'){ %>selected<% } %>>내용</option>
+                    <option value="userid" <% if(searchType=='userid'){ %>selected<% } %>>작성자</option>
+                </select>
+
+                <input type="text" name="keyword" placeholder="검색어 입력" value="<%=keyword%>">
+
+                <select name="sort">
+                    <option value="latest" <% if(sort=='latest'){ %>selected<% } %>>최신순</option>
+                    <option value="oldest" <% if(sort=='oldest'){ %>selected<% } %>>오래된순</option>
+                    <option value="hit" <% if(sort=='hit'){ %>selected<% } %>>조회수순</option>
+                </select>
+
                 <input type="submit" class="btn" value="검색">
-                <% if (keyword){%>
-                    <a href="/board/list" class="btn">전체보기</a>
-                <%}%>
+                <% if(keyword){ %>
+                <a href="/board/list" class="btn">검색 초기화</a>
+                <% } %>
+
             </form>
             <table class="sora-table">
                <tr>

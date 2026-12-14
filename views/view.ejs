@@ -35,16 +35,16 @@
             <% if(row.userid==userid){%>
                 <tr>
                 <td>
-                    <a href="/board/edit/<%=row.idx%>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>" class="btn">[수정]</a>
+                    <a href="/board/edit/<%=row.idx%>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>&amp;searchType=<%=searchType%>&amp;sort=<%=sort%>" class="btn">[수정]</a>
                 </td>
                 <td>
-                    <a href="/board/del/<%=row.idx%>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>" class="btn">[삭제]</a>
+                    <a href="/board/del/<%=row.idx%>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>&amp;searchType=<%=searchType%>&amp;sort=<%=sort%>" class="btn">[삭제]</a>
                 </td>
             </tr>
             <%}%>
             <tr>
                 <td colspan="2">
-                    <a href="/board/list/<%=page%>?keyword=<%=encodeURIComponent(keyword)%>" class="btn">글목록</a>
+                    <a href="/board/list/<%=page%>?keyword=<%=encodeURIComponent(keyword)%>&amp;searchType=<%=searchType%>&amp;sort=<%=sort%>" class="btn">글목록</a>
                 </td>
             </tr>
         </table>
