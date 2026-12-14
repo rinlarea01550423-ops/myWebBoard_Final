@@ -43,6 +43,7 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
     let keyword=req.query.keyword || '';
     let searchType=req.query.searchType || 'title';
     let sort=req.query.sort || 'latest';
+    let mode=req.query.mode || 'all';
     // 검색 조건
     let searchColumn='title';
     if(searchType=='content'){
@@ -76,8 +77,13 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
     let totalPage=0; //전체 페이지 수
     let offset=0; // 페이지의 첫 글의 위치
     try{
-        let sql=`select count(*) as cnt from board where ${searchColumn} like ?`; // 전체 레코드 수 조회
-        let [results]=await dbConn.query(sql, [`%${keyword}%`]);
+        let sql=`select count(*) as cnt from board where ${searchColumn} like ?`;
+        let params=[`%${keyword}%`];
+        if(mode=='my'){
+            sql+=' and userid=?';
+            params.push(req.session.userid);
+        }
+        let [results]=await dbConn.query(sql, params);
         totalCount=results[0].cnt;
         if(totalCount==0){
             return res.render('empty', {name: req.session.name, keyword: keyword});
@@ -93,10 +99,17 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
     // 해당 페이지의 글 목록 조회
     try{
         //let sql=`select * from board order by idx desc limit ${offset}, ${pageCount}`;
-        let sql=`select idx, userid, title, reg_date, hit from board where ${searchColumn} like ? order by ${orderBy} limit ?, ?`;
-        let [rows]=await dbConn.query(sql, [`%${keyword}%`, offset, pageCount]);
+        let sql=`select idx, userid, title, reg_date, hit from board where ${searchColumn} like ?`;
+        let params=[`%${keyword}%`];
+        if(mode=='my'){
+            sql+=' and userid=?';
+            params.push(req.session.userid);
+        }
+        sql+=` order by ${orderBy} limit ?, ?`;
+        params.push(offset, pageCount);
+        let [rows]=await dbConn.query(sql, params);
         return res.render('list', {rows:rows, page:page, totalPage:totalPage, name:req.session.name,
-                totalCount:totalCount, keyword:keyword, searchType:searchType, sort:sort});
+                totalCount:totalCount, keyword:keyword, searchType:searchType, sort:sort, mode:mode});
     }catch(err){
         console.error(`${page} 페이지 글목록 조회 오류:`, err);
         return res.status(400).send('게시판 목록 조회 오류');
@@ -114,6 +127,7 @@ router.route('/view/:idx')
     let keyword=req.query.keyword || '';
     let searchType=req.query.searchType || 'title';
     let sort=req.query.sort || 'latest';
+    let mode=req.query.mode || 'all';
 
     if (!Number.isInteger(page) || page<0){
         page=0
@@ -139,7 +153,7 @@ router.route('/view/:idx')
         }
         // 개행 처리
         rows[0].content=nl2br(rows[0].content);
-        return res.render('view', {row: rows[0], page: page, userid: req.session.userid, keyword: keyword, searchType: searchType, sort: sort});
+        return res.render('view', {row: rows[0], page: page, userid: req.session.userid, keyword: keyword, searchType: searchType, sort: sort, mode:mode});
     }catch(err){
         console.error(`${idx} 번호글 조회 오류:`, err);
         res.status(400).send('글 조회 오류');
@@ -196,11 +210,12 @@ router.route('/edit/:idx')
         let keyword = req.query.keyword || '';
         let searchType=req.query.searchType || 'title';
         let sort=req.query.sort || 'latest';
+        let mode=req.query.mode || 'all';
 
         if (!Number.isInteger(page) || page < 0) {
             page = 0;
         }
-        return res.redirect(`/board/list/${page}?keyword=${encodeURIComponent(keyword)}&searchType=${encodeURIComponent(searchType)}&sort=${encodeURIComponent(sort)}`);
+        return res.redirect(`/board/list/${page}?keyword=${encodeURIComponent(keyword)}&searchType=${encodeURIComponent(searchType)}&sort=${encodeURIComponent(sort)}&mode=${encodeURIComponent(mode)}`);
     } catch(err){
         console.error('update 쿼리 오류:', err);
         return res.render('edit_res', {error: true});
@@ -257,11 +272,11 @@ router.route('/del/:idx')
         let keyword = req.query.keyword || '';
         let searchType=req.query.searchType || 'title';
         let sort=req.query.sort || 'latest';
-
+        let mode=req.query.mode || 'all';
         if (!Number.isInteger(page) || page < 0) {
             page = 0;
         }
-        return res.redirect(`/board/list/${page}?keyword=${encodeURIComponent(keyword)}&searchType=${encodeURIComponent(searchType)}&sort=${encodeURIComponent(sort)}`);
+        return res.redirect(`/board/list/${page}?keyword=${encodeURIComponent(keyword)}&searchType=${encodeURIComponent(searchType)}&sort=${encodeURIComponent(sort)}&mode=${encodeURIComponent(mode)}`);
     }catch(err){
         console.error('delete 쿼리 오류:', err);
         return res.render('del_res', {error: true});

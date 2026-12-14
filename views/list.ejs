@@ -26,17 +26,21 @@
             <h1>소소한 이야기가 모이는 우리의 하늘</h1>
             <p>오늘의 이야기를 SORA에서 함께 나누어 보세요.</p>
         </div>
-        <nav class="sora-menu">
-            <a href="/board/list" class="active">전체 글</a>
-        </nav>
+        <div class="sora-menu">
+            <a href="/board/list" class="<% if(mode!='my'){ %>active<% } %>">전체 글</a>
+            <a href="/board/list?mode=my" class="<% if(mode=='my'){ %>active<% } %>">내가 쓴 글</a>
+        </div>
         <div class="sora-board">
             <h1>게시판</h1>
-            <% if (keyword){%>
+            <% if(keyword){ %>
                 <p>검색 결과: <%= totalCount %>개</p>
-            <%}else{%>
+            <% }else if(mode=='my'){ %>
+                <p>내가 쓴 글: <%= totalCount %>개</p>
+            <% }else{ %>
                 <p>전체 게시글: <%= totalCount %>개</p>
             <% } %>
             <form action="/board/list" method="get" class="sora-search">
+                <input type="hidden" name="mode" value="<%=mode%>">
                 <select name="searchType">
                     <option value="title" <% if(searchType=='title'){ %>selected<% } %>>제목</option>
                     <option value="content" <% if(searchType=='content'){ %>selected<% } %>>내용</option>
@@ -53,7 +57,7 @@
 
                 <input type="submit" class="btn" value="검색">
                 <% if(keyword){ %>
-                <a href="/board/list" class="btn">검색 초기화</a>
+                <a href="/board/list?mode=<%=mode%>" class="btn">검색 초기화</a>
                 <% } %>
 
             </form>
@@ -76,7 +80,7 @@
                 <tr>
                     <td><%= row.idx %></td>
                     <td><%= row.userid %></td>
-                    <td><a href="/board/view/<%= row.idx %>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>"><%= row.title %></a></td>
+                    <td><a href="/board/view/<%= row.idx %>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>&amp;searchType=<%=searchType%>&amp;sort=<%=sort%>&amp;mode=<%=mode%>"><%= row.title %></a></td>
                     <td><%= row.reg_date %></td>
                     <td><%= row.hit %></td>
                 </tr>
@@ -90,7 +94,7 @@
                <tr>
                    <td width="33%">
                        <% if (prev >= 0){ %>
-                       <a href="/board/list/<%=prev%>?keyword=<%=encodeURIComponent(keyword)%>" class="page-btn">[이전]</a>
+                       <a href="/board/list/<%=prev%>?keyword=<%=encodeURIComponent(keyword)%>&amp;searchType=<%=searchType%>&amp;sort=<%=sort%>&amp;mode=<%=mode%>" class="page-btn">[이전]</a>
                        <% } %>
                    </td>
                    <td>
@@ -98,7 +102,7 @@
                    </td>
                    <td width="33%">
                        <% if (next < totalPage){ %>
-                       <a href="/board/list/<%=next%>?keyword=<%=encodeURIComponent(keyword)%>" class="page-btn">[다음]</a>
+                       <a href="/board/list/<%=next%>?keyword=<%=encodeURIComponent(keyword)%>&amp;searchType=<%=searchType%>&amp;sort=<%=sort%>&amp;mode=<%=mode%>" class="page-btn">[다음]</a>
                        <% } %>
                    </td>
                </tr>
