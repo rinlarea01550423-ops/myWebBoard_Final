@@ -41,15 +41,15 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
 .get(async (req, res)=>{
     let page=Number(req.params.page || 0); //page가 없으면 0
     let keyword=req.query.keyword || '';
-    let searchType=req.query.serachType || 'title';
+    let searchType=req.query.searchType || 'title';
     let sort=req.query.sort || 'latest';
     // 검색 조건
     let searchColumn='title';
     if(searchType=='content'){
-        serachType='content';
+        searchColumn='content';
     }
     else if(searchType=='userid'){
-        searchType='userid';
+        searchColumn='userid';
     }
     else{
         searchType='title';
@@ -57,7 +57,7 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
     // 정렬 조건
     let orderBy='idx desc';
     if(sort=='oldest'){
-        orderBy='idx desc';
+        orderBy='idx asc';
     }
     else if(sort=='hit'){
         orderBy='hit desc, idx desc';
@@ -93,7 +93,7 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
     // 해당 페이지의 글 목록 조회
     try{
         //let sql=`select * from board order by idx desc limit ${offset}, ${pageCount}`;
-        let sql=`select idx, userid, title, reg_date, hit from board where ${searchColumn} like ? order by idx desc limit ?, ?`;
+        let sql=`select idx, userid, title, reg_date, hit from board where ${searchColumn} like ? order by ${orderBy} limit ?, ?`;
         let [rows]=await dbConn.query(sql, [`%${keyword}%`, offset, pageCount]);
         return res.render('list', {rows:rows, page:page, totalPage:totalPage, name:req.session.name,
                 totalCount:totalCount, keyword:keyword, searchType:searchType, sort:sort});
