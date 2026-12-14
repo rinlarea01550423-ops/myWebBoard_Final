@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="/style.css">
-    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/sora.css">
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>글 삭제</title>
+    <title>SORA | 글 삭제</title>
 </head>
 <body>
+    <div class="sora-login">
+        <img src="/images/logo.svg" class="sora-login-logo" alt="SORA">
+        <p>소소한 이야기가 모이는 우리의 하늘</p>
     <h1>글 삭제</h1>
     <form name="del" action="" method="post">
         <p>정말로 삭제하시겠습니까?</p>
-        <button type="button" onclick="history.go(-1)">취소</button>
+        <button type="button" class="btn" onclick="history.go(-1)">취소</button>
         <input type="submit" class="btn" value="삭제">
     </form>
+    </div>
 </body>
 </html>

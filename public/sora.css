@@ -394,3 +394,23 @@ a {
     color: #597fbf;
     font-weight: bold;
 }
+
+/* 회원정보 페이지 */
+.sora-info {
+    border-collapse: collapse;
+}
+
+.sora-info th {
+    background-color: #f0f8ff;
+    color: #597fbf;
+    padding: 15px;
+    border-bottom: 1px solid #c5d9ed;
+    width: 35%;
+}
+
+.sora-info td {
+    border-bottom: 1px solid #c5d9ed;
+}
+.sora-login a.btn {
+    text-decoration: none;
+}

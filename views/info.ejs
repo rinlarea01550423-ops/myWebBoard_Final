@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/sora.css">
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>회원정보</title>
+    <title>SORA | 회원정보</title>
 </head>
 <body>
+    <div class="sora-login">
+    <img src="/images/logo.svg" class="sora-login-logo" alt="SORA">
+    <p>소소한 이야기가 모이는 우리의 하늘</p>
     <h1>회원정보</h1>
-    <table>
+    <table class="sora-info">
         <tr>
             <th>아이디</th>
             <td><%= userid %></td>
@@ -19,5 +23,6 @@
         </tr>
     </table>
     <a href="/board/list" class="btn">글목록</a>
+    </div>
 </body>
 </html>
