@@ -31,6 +31,17 @@
         <a href="/board/list" class="<% if(mode!='my'){ %>active<% } %>">전체 글</a>
         <a href="/board/list?mode=my" class="<% if(mode=='my'){ %>active<% } %>">내가 쓴 글</a>
     </div>
+    <div class="sora-popular">
+            <h2>인기 게시글 TOP 3</h2>
+            <% for (let i=0; i<popular.length; i++){
+                let popul=popular[i];
+            %>
+                <p><%=i+1%>위 
+                    <a href="/board/view/<%=popul.idx%>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>&amp;searchType=<%=searchType%>&amp;sort=<%=sort%>&amp;mode=<%=mode%>"><%=popul.title%></a>
+                    (조회수: <%=popul.hit%>)
+                </p>
+            <%}%>
+        </div>
     <div class="sora-board">
     <h1>게시판</h1>
     <% if(keyword){ %>

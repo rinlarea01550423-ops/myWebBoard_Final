@@ -226,3 +226,77 @@ a {
     padding: 25px;
     margin-top: 30px;
 }
+
+.sora-popular {
+    background-color: white;
+    border: 1px solid #d5e9f5;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.sora-popular h2 {
+    color: #3985b5;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.sora-popular p {
+    padding: 10px;
+    background-color: #f0f8ff;
+    border-radius: 8px;
+    margin: 8px 0;
+}
+
+.sora-popular a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.sora-popular a:hover {
+    color: #3985b5;
+}
+
+/* 로그인 페이지 */
+.sora-login {
+    max-width: 420px;
+    margin: 100px auto;
+    padding: 35px;
+    background-color: white;
+    border: 1px solid #d5e9f5;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.sora-login-logo {
+    width: 160px;
+}
+
+.sora-login h1 {
+    color: #597fbf;
+    font-size: 25px;
+}
+
+.sora-login p {
+    color: #7890ad;
+    font-size: 14px;
+}
+
+.sora-login table {
+    width: 100%;
+    margin: 20px auto;
+}
+
+.sora-login td {
+    padding: 10px;
+}
+
+.sora-login input[type="text"],
+.sora-login input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d5e9f5;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
