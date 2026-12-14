@@ -86,7 +86,7 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 값 받기
         let [results]=await dbConn.query(sql, params);
         totalCount=results[0].cnt;
         if(totalCount==0){
-            return res.render('empty', {name: req.session.name, keyword: keyword});
+            return res.render('empty', {name: req.session.name, keyword: keyword, searchType:searchType, sort:sort, mode:mode});
         }
         totalPage=Math.ceil(totalCount/pageCount);
         if(page<0) page=0;
