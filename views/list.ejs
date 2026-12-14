@@ -2,73 +2,101 @@
 <html lang="en">
 <head>
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/sora.css">
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>게시판</title>
+    <title>SORA | 소소한 이야기가 모이는 우리의 하늘</title>
 </head>
 <body>
-    <h1>게시판</h1>
-    <p><%= name %>님, 환영합니다!</p>
-    <% if (keyword){%>
-        <p>검색 결과: <%= totalCount %>개</p>
-    <%}else{%>
-        <p>전체 게시글: <%= totalCount %>개</p>
-    <% } %>
-    <form action="/board/list" method="get">
-        <input type="text" name="keyword" placeholder="제목 검색" value="<%= keyword %>">
-        <input type="submit" class="btn" value="검색">
-        <% if (keyword){%>
-            <a href="/board/list" class="btn">전체보기</a>
-        <%}%>
-    </form>
-    <table>
-        <tr>
-            <th>번호</th>
-            <th>작성자</th>
-            <th>제목</th>
-            <th>작성일</th>
-            <th>조회</th>
-        </tr>
-        <% if(rows.length==0){ %>
-            <tr>
-                <td colspan="5">게시글이 존재하지 않습니다.</td>
-            </tr>
-        <%}%>
-        <% for(let i=0; i<rows.length; i++){
-            let row=rows[i];
-        %>
-        <tr>
-            <td><%= row.idx %></td>
-            <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>"><%= row.title %></a></td>
-            <td><%= row.reg_date %></td>
-            <td><%= row.hit %></td>
-        </tr>
-        <% } %>
-    </table>
-    <%
-        let prev=Number(page)-1;
-        let next=Number(page)+1;
-    %>
-    <table class="pagepn">
-        <tr>
-            <td width="33%">
-                <% if (prev >= 0){ %>
-                <a href="/board/list/<%=prev%>?keyword=<%=encodeURIComponent(keyword)%>" class="page-btn">[이전]</a>
+    <header class="sora-header">
+        <div class="sora-header-inner">
+            <a href="/board/list">
+                <img src="/images/logo.svg" class="sora-logo" alt="SORA">
+            </a>
+            <div class="sora-user">
+                <span><%= name %>님, 환영합니다!</span>
+                <a href="/users/info">회원정보</a>
+                <a href="/users/logout">로그아웃</a>
+            </div>
+        </div>
+    </header>
+    <div class="sora-container">
+        <div class="sora-banner">
+            <h1>소소한 이야기가 모이는 우리의 하늘</h1>
+            <p>오늘의 이야기를 SORA에서 함께 나누어 보세요.</p>
+        </div>
+        <nav class="sora-menu">
+            <a href="/board/list" class="active">전체 글</a>
+        </nav>
+        <div class="sora-board">
+            <h1>게시판</h1>
+            <% if (keyword){%>
+                <p>검색 결과: <%= totalCount %>개</p>
+            <%}else{%>
+                <p>전체 게시글: <%= totalCount %>개</p>
+            <% } %>
+            <form action="/board/list" method="get" class="sora-search">
+                <input type="text" name="keyword" placeholder="제목 검색" value="<%= keyword %>">
+                <input type="submit" class="btn" value="검색">
+                <% if (keyword){%>
+                    <a href="/board/list" class="btn">전체보기</a>
+                <%}%>
+            </form>
+            <table class="sora-table">
+               <tr>
+                    <th>번호</th>
+                    <th>작성자</th>
+                    <th>제목</th>
+                    <th>작성일</th>
+                    <th>조회</th>
+                </tr>
+                <% if(rows.length==0){ %>
+                    <tr>
+                        <td colspan="5">게시글이 존재하지 않습니다.</td>
+                    </tr>
+                <%}%>
+                <% for(let i=0; i<rows.length; i++){
+                    let row=rows[i];
+                %>
+                <tr>
+                    <td><%= row.idx %></td>
+                    <td><%= row.userid %></td>
+                    <td><a href="/board/view/<%= row.idx %>?page=<%=page%>&amp;keyword=<%=encodeURIComponent(keyword)%>"><%= row.title %></a></td>
+                    <td><%= row.reg_date %></td>
+                    <td><%= row.hit %></td>
+                </tr>
                 <% } %>
-            </td>
-            <td>
-                <%= Number(page)+1 %> / <%= totalPage %>
-            </td>
-            <td width="33%">
-                <% if (next < totalPage){ %>
-                <a href="/board/list/<%=next%>?keyword=<%=encodeURIComponent(keyword)%>" class="page-btn">[다음]</a>
-                <% } %>
-            </td>
-        </tr>
-    </table>
-    <a href="/board/write" class="btn">글쓰기</a>
-    <button type="button" onclick="location.href='/users/info'">회원정보 조회</button>
-    <button type="button" onclick="location.href='/users/logout'">로그아웃</button>
+            </table>
+            <%
+                let prev=Number(page)-1;
+                let next=Number(page)+1;
+            %>
+            <table class="pagepn">
+               <tr>
+                   <td width="33%">
+                       <% if (prev >= 0){ %>
+                       <a href="/board/list/<%=prev%>?keyword=<%=encodeURIComponent(keyword)%>" class="page-btn">[이전]</a>
+                       <% } %>
+                   </td>
+                   <td>
+                       <%= Number(page)+1 %> / <%= totalPage %>
+                   </td>
+                   <td width="33%">
+                       <% if (next < totalPage){ %>
+                       <a href="/board/list/<%=next%>?keyword=<%=encodeURIComponent(keyword)%>" class="page-btn">[다음]</a>
+                       <% } %>
+                   </td>
+               </tr>
+            </table>
+            <div class="sora-actions">
+                <a href="/board/write" class="btn">글쓰기</a>
+            </div>
+        </div>
+    </div>
+    <div class="sora-footer">
+        <p>SORA | 소소한 이야기가 모이는 우리의 하늘</p>
+        <p>Copyright &copy; 2026 SORA.</p>
+    </div>
 </body>
 </html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="60" viewBox="0 0 180 60">
+
+    <path d="M15 43
+             C-2 43 0 23 15 23
+             C17 5 42 5 47 22
+             C65 20 70 43 52 43
+             H31 L20 52 L22 43 Z"
+          fill="#8ECBF5"/>
+
+    <circle cx="21" cy="32" r="3" fill="white"/>
+    <circle cx="33" cy="32" r="3" fill="white"/>
+    <circle cx="45" cy="32" r="3" fill="white"/>
+
+    <text x="75" y="41"
+          font-family="Arial, sans-serif"
+          font-size="32"
+          font-weight="bold"
+          fill="#3979B9">SORA</text>
+
+</svg>

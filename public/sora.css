@@ -1,0 +1,227 @@
+/* 전체 화면 */
+body {
+    width:100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background-color: #F5F9FF;
+    color: #334155;
+    font-family: "Malgun Gothic", sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* 상단 헤더 */
+.sora-header {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: white;
+    border-bottom: 1px solid #E2EAF4;
+    padding: 12px 25px;
+}
+
+.sora-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sora-logo {
+    width: 140px;
+    height: auto;
+}
+
+.sora-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.sora-user a {
+    color: #3678C8;
+}
+
+.sora-user a:hover {
+    text-decoration: underline;
+}
+
+/* 전체 콘텐츠 영역 */
+.sora-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* 상단 배너 */
+.sora-banner {
+    background-color: #DCEEFF;
+    background-image: linear-gradient(
+        120deg, #EAF6FF, #B8DFFF
+    );
+    border-radius: 18px;
+    padding: 60px 25px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.sora-banner h1 {
+    color: #3678C8;
+    font-size: 30px;
+    margin: 0 0 15px;
+}
+
+.sora-banner p {
+    color: #6087AC;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* 게시판 메뉴 */
+.sora-menu {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.sora-menu a {
+    padding: 12px 25px;
+    border-radius: 10px;
+    background-color: white;
+    color: #6087AC;
+    font-size: 15px;
+}
+
+.sora-menu a.active {
+    background-color: #5B9FE8;
+    color: white;
+}
+
+.sora-menu a:hover {
+    background-color: #3678C8;
+    color: white;
+}
+
+/* 게시판 영역 */
+.sora-board {
+    background-color: white;
+    border: 1px solid #E2EAF4;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(54, 120, 200, 0.06);
+}
+
+.sora-board h1 {
+    color: #3678C8;
+    margin-top: 0;
+}
+
+/* 검색창 */
+.sora-search {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.sora-search input[type="text"] {
+    width: 240px;
+    padding: 10px;
+    border: 1px solid #CBDFF2;
+    border-radius: 8px;
+    outline: none;
+}
+
+.sora-search input[type="text"]:focus {
+    border-color: #5B9FE8;
+}
+
+/* 게시글 테이블 */
+.sora-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sora-table th {
+    background-color: #EAF4FF;
+    color: #3678C8;
+    padding: 15px 10px;
+    border: none;
+    border-bottom: 1px solid #CBDFF2;
+}
+
+.sora-table td {
+    padding: 15px 10px;
+    border: none;
+    border-bottom: 1px solid #E2EAF4;
+    text-align: center;
+}
+
+.sora-table td:nth-child(3) {
+    text-align: left;
+}
+
+.sora-table td a {
+    color: #334155;
+}
+
+.sora-table td a:hover {
+    color: #3678C8;
+}
+
+.sora-table tr:hover {
+    background-color: #F5F9FF;
+}
+
+/* 버튼 */
+.sora-board .btn {
+    display: inline-block;
+    background-color: #5B9FE8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.sora-board .btn:hover {
+    background-color: #3678C8;
+}
+
+/* 페이지 이동 */
+.sora-board .pagepn {
+    width: 100%;
+    margin: 20px 0;
+    border: none;
+}
+
+.sora-board .pagepn td {
+    border: none;
+    text-align: center;
+}
+
+.sora-board .page-btn {
+    color: #3678C8;
+}
+
+/* 글쓰기 버튼 영역 */
+.sora-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* 하단 영역 */
+.sora-footer {
+    text-align: center;
+    color: #94A3B8;
+    font-size: 13px;
+    padding: 25px;
+    margin-top: 30px;
+}
