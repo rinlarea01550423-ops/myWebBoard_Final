@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/sora.css">
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>회원가입</title>
+    <title>SORA | 회원가입</title>
 </head>
 <body>
+    <div class="sora-login">
+        <img src="/images/logo.svg" class="sora-login-logo" alt="SORA">
+        <p>소소한 이야기가 모이는 우리의 하늘</p>
     <h1>회원가입</h1>
     <form name="reg" action="" method="post">
         <table>
@@ -28,12 +32,13 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <button type="button" onclick="location.href='/users/login'">취소</button>
+                    <button type="button" class="btn" onclick="location.href='/users/login'">취소</button>
                     <input type="reset" class="btn" value="초기화">
                     <input type="submit" class="btn" value="가입">
                 </td>
             </tr>
         </table>
     </form>
+    </div>
 </body>
 </html>

@@ -300,3 +300,97 @@ a {
     border-radius: 6px;
     box-sizing: border-box;
 }
+
+.sora-login .btn {
+    background-color: #7d9fdf;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sora-login .btn:hover {
+    background-color: #597fbf;
+}
+
+/* 글쓰기 및 글 수정 페이지 */
+.sora-form {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: white;
+    border: 1px solid #d5e9f5;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.sora-form h1 {
+    color: #597fbf;
+    font-size: 25px;
+}
+
+.sora-form p {
+    color: #7890ad;
+    font-size: 14px;
+}
+
+.sora-form table {
+    width: 100%;
+    margin: 20px auto;
+}
+
+.sora-form td {
+    padding: 10px;
+}
+
+.sora-form input[type="text"],
+.sora-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5e9f5;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.sora-form textarea {
+    resize: vertical;
+    min-height: 250px;
+    width: 90%;
+    box-sizing: border-box;
+}
+
+.sora-form .btn {
+    background-color: #7d9fdf;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sora-form .btn:hover {
+    background-color: #597fbf;
+}
+
+/* 게시글 상세보기 */
+.sora-view {
+    border-collapse: collapse;
+}
+
+.sora-view td {
+    border-bottom: 1px solid #d5e9f5;
+    text-align: left;
+    padding: 15px;
+}
+
+.sora-view td:first-child {
+    width: 100px;
+    background-color: #f0f8ff;
+    color: #597fbf;
+    font-weight: bold;
+}
