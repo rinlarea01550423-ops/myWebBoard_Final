@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/sora.css">
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>글쓰기</title>
+    <title>SORA | 글 쓰기</title>
 </head>
 <body>
-    <h1>글쓰기</h1>
+    <div class="sora-login">
+    <img src="/images/logo.svg" class="sora-login-logo" alt="SORA">
+    <p>소소한 이야기가 모이는 우리의 하늘</p>
+    <h1>글 쓰기</h1>
     <% if(error){ %>
         <p>글등록 오류입니다.</p>
-        <button onclick="history.go(-1);">이전으로</button>
+        <button class="btn" onclick="history.go(-1);">이전으로</button>
     <%} else { %>
         <p>글이 정상적으로 등록되었습니다.</p>
-        <button onclick="location.href='/board/list'">글목록</button>
+        <button class="btn" onclick="location.href='/board/list'">글목록</button>
     <% } %>
+    </div>
 </body>
 </html>
