@@ -34,8 +34,7 @@
             <tr>
                 <td>내용:</td>
                 <!-- html 출력 %= 대신 %- 사용 -->
-                <!-- html 이스케이프 처리를 통해 XSS 위험 방지 -->
-                <td class="sora-content"><%= row.content %></td>
+                <td><%- row.content %></td>
             </tr>
         </table>
         <table>
